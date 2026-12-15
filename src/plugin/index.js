@@ -872,7 +872,8 @@ export function apply(ctx, profileConfig) {
     addresses.delete('')
     let toolNames = []
     try {
-      toolNames = (ctx.tools.definitions?.() ?? []).map((definition) => definition.name)
+      const definitions = ctx.tools.getAll?.() ?? ctx.tools.definitions?.() ?? []
+      toolNames = definitions.map((definition) => definition.name)
     } catch {
       toolNames = []
     }
@@ -1406,7 +1407,8 @@ export function apply(ctx, profileConfig) {
         // Room is additive: host Chat replies are mirrored only while the Room
         // view is focused; normal Chat with the host agent stays private.
         if (!focusedRooms.has(session.id)) return
-        const message = event.data
+        // DSH 0.3 wraps the assistant message with its turn/step and stream metadata.
+        const message = event.data?.message ?? event.data
         const text = (Array.isArray(message?.content) ? message.content : [])
           .filter((block) => block?.type === 'text')
           .map((block) => block.text)

@@ -53,8 +53,19 @@ export class ExecutionSlot {
   /** Model-facing tool schemas visible to the execution slot agent. */
   async listTools() {
     const agent = await this.ensureAgent()
-    const schemas = this.tools.schemas?.(agent) ?? this.tools.schemas?.() ?? []
-    return schemas
+    if (typeof this.tools.getAll === 'function') {
+      // DSH 0.3 removed ctx.tools.schemas(); the root registry exposes the
+      // visible ToolDefinitions and the model-facing projection is the same
+      // name/description/parameters subset the old service returned.
+      const definitions = this.tools.getAll(agent) ?? []
+      return definitions.map(({ name, description, parameters, deferLoading }) => ({
+        name,
+        description,
+        parameters,
+        ...(deferLoading === true ? { deferLoading } : {}),
+      }))
+    }
+    return this.tools.schemas?.(agent) ?? this.tools.schemas?.() ?? []
   }
 
   /**
@@ -69,7 +80,7 @@ export class ExecutionSlot {
     let batch
     try {
       batch = await this.tools.execute({
-        calls: [{ id: randomUUID(), name, arguments: JSON.stringify(args ?? {}) }],
+        calls: [{ type: 'tool-call', id: randomUUID(), name, arguments: JSON.stringify(args ?? {}) }],
         agent,
         signal: effectiveSignal,
       })

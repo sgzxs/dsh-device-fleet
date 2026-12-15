@@ -1094,3 +1094,10 @@ dsh plugin --profile desktop add dsh-device-fleet@dev
 - 运行时代码同 1.20.7；npm/GitHub 同版本发布。
 - 已发布 `dsh-device-fleet@1.20.8`（`latest` + `dev`，2026-11-19；离线包 `dsh-device-fleet-1.20.8.tgz`，shasum `fff786c2231f19d51e91e37874498377ce263f90`，1,200,728 bytes）；GitHub Release：`v1.20.8`。
 - 双端 1.15.2 验证：V152-BASELINE-OK；B 重连后 A authority 稳定 epoch11（无回摆）；任务负责人 host↔B 双向修改成功、非法 owner 被拒；配置 `notifications.timeoutMs` 5100 保存并回退 5000。
+
+## 1.20.9（DSH 0.3.0-rc.2 兼容性修复，正式版）
+
+- 兼容 DSH `0.3.0-rc.2`：`ctx.tools.definitions()` / `schemas()` 改用 `ctx.tools.getAll()` 与本地 schema 投影；Room 的 `appendPluginRecord` 改从 `@deepseek-ai/dsh-session-store` 导入；兼容 `assistant/message` 的 `data.message` 包装；更新 `engines.dsh`、peerDependencies 与 Client 清单。
+- 测试：`node scripts/ci.mjs` → net 50/50、host 75/75、overlay 2/2、plugin-order 1/1、perf 1/1、client smoke passed；`npm run release:check` 通过。
+- desktop profile 实跑：bundle 正常启用，`fleet_*`/`room_*` 工具可见，Client 侧 fleet 注册 active，`room_create` 写入 `plugin:device-fleet/room-created`（`ignorable: true`），`fleet_status` 报 `dshVersion: 0.3.0-rc.2`、`pluginVersion: 1.20.9`。
+- 已发布 `dsh-device-fleet@1.20.9`（`latest` + `dev`，2026-12-15；离线包 `dsh-device-fleet-1.20.9.tgz`，shasum `ef050aebef7bc6a543f60ccfc0c749af64b6aa41`，1,206,162 bytes）；GitHub Release：`v1.20.9`。

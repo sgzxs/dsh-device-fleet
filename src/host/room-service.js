@@ -21,13 +21,14 @@ const ROOM_RECORD_PREFIX = 'plugin:device-fleet/'
 
 let sessionModulePromise = null
 /**
- * Resolve `@deepseek-ai/dsh-session` lazily: the host runtime provides it, but
- * plain-Node unit tests have no runtime package tree, and the module is only
+ * Resolve `@deepseek-ai/dsh-session-store` lazily: DSH 0.3 moved
+ * `appendPluginRecord` out of the `dsh-session` library into the session store.
+ * Plain-Node unit tests have no runtime package tree, and the module is only
  * needed when a Room actually writes a record.
  */
 function loadSessionModule() {
   if (sessionModulePromise === null) {
-    sessionModulePromise = import('@deepseek-ai/dsh-session').catch(() => null)
+    sessionModulePromise = import('@deepseek-ai/dsh-session-store').catch(() => null)
   }
   return sessionModulePromise
 }

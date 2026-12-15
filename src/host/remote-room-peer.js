@@ -347,7 +347,7 @@ export class RemoteRoomPeer {
     if (!roomId) return
     const binding = this.bindings.get(session.id)
     if (!binding || !(binding.pendingReplies > 0)) return
-    const text = textOfMessage(event.data)
+    const text = textOfMessage(event.data?.message ?? event.data)
     if (text === '') return
     binding.pendingReplies -= 1
     void this.node
@@ -362,7 +362,7 @@ function lastAssistantText(records) {
     const entry = records[index]
     const event = entry?.type === 'event' ? entry.event : entry
     if (event?.type !== 'assistant/message') continue
-    const text = textOfMessage(event.data)
+    const text = textOfMessage(event.data?.message ?? event.data)
     if (text !== '') return text
   }
   return ''

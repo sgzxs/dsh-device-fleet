@@ -1,8 +1,16 @@
 # 项目现状（唯一权威页）
 
-**版本：1.20.8（正式版，npm `latest` + `dev`）** · **更新：2026-11-19 15:40（Asia/Shanghai）** · 1.20.8 为文档/CI 补丁：同步 README/AGENT-GUIDE、仓库元数据，修复 GitHub CI 的 client-smoke 路径与审批超时测试 keepalive；运行时代码同 1.20.7。GitHub Release `v1.20.8`，CI 成功。A/B 仍 1.20.7，升级 1.20.8 后 strict 版本一致。
+**版本：1.20.9（正式版，npm `latest` + `dev`）** · **更新：2026-12-15（Asia/Shanghai）** · 1.20.9 修复 DSH 0.3.0-rc.2 兼容性：tools API、Room 插件记录导入、`assistant/message` 载荷、Client 清单和 DSH 版本声明；功能面同 1.20.8。
 
-> 部署提醒：1.17.3 A/B 必须同版本；当前 **A 已 1.17.3，B 仍 1.17.2**（待安装 1.17.3 并重载插件）。升级 A/B 时都要重载插件；只有插件管理器不可用或 bundle/profile patch 变更才需要重启 DSH。
+> 部署提醒：当前 **A 已加载 1.20.9**；B 需升级到 1.20.9 并重载后复验。两端必须同版本；升级时都要重载插件，只有插件管理器不可用或 bundle/profile patch 变更才需要重启 DSH。
+
+## DSH 0.3.0-rc.2 兼容性修复（1.20.9，2026-12-15）
+
+- 运行基线：DSH `0.3.0-rc.2`。`engines.dsh: ^0.3.0-rc.2`；DSH peer 依赖更新到 0.3 线（`dsh-tools` / `dsh-llm` / `dsh-session-store`），Cordis / Schemastery 对齐安装版本。
+- 代码适配：`ctx.tools.definitions()` / `schemas()` 在 0.3 已移除 → 改用 `ctx.tools.getAll()` 与 ExecutionSlot 的本地 model schema 投影；Room 的 `appendPluginRecord` 从 `@deepseek-ai/dsh-session-store` 动态导入；`assistant/message` 事件兼容 0.3 的 `data.message` 消息包装。
+- 验证（desktop profile，当次实跑）：重载 bundle 后 `dsh-device-fleet` 无 `incompatible-version`，`fleet_*` / `room_*` 工具可见；Client 侧 `sidebar.panellist`（fleet）、`sidebar.footer.action`、`shell.overlay`、`main`、`conversation.view`、`conversation.composer.dock` 的注册均为 active；`room_create` 成功写入 `plugin:device-fleet/room-created`（`ignorable: true`）；`fleet_status` 报告 `dshVersion: 0.3.0-rc.2`、`pluginVersion: 1.20.9`。
+- `node scripts/ci.mjs`：net 50/50、host 75/75、overlay 2/2、plugin-order 1/1、perf 1/1、client smoke passed。
+- 发布：`dsh-device-fleet@1.20.9` 已发布 npm `latest`/`dev`；离线包 `dsh-device-fleet-1.20.9.tgz`；GitHub Release `v1.20.9`。
 
 ## 历史真机测试记录（2026-11-15，1.11.x 阶段）
 

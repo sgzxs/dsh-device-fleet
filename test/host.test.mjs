@@ -327,19 +327,20 @@ test('execution slot lazily creates one agent and normalizes tool results', asyn
     },
   }
   const tools = {
-    schemas(agent) {
+    getAll(agent) {
       assert.equal(agent.id, 'slot-session')
-      return [{ name: 'read', description: 'read', parameters: {} }]
+      return [{ name: 'read', description: 'read', parameters: { type: 'object' }, execute: async () => 'unused' }]
     },
     async execute(input) {
       assert.equal(input.calls.length, 1)
+      assert.equal(input.calls[0].type, 'tool-call')
       return {
         results: [{ callId: input.calls[0].id, result: { content: [{ type: 'text', text: `ran ${input.calls[0].name}` }], isError: false } }],
       }
     },
   }
   const slot = new ExecutionSlot({ sessionController, tools, config: { cwd: 'C:/work' } })
-  assert.equal((await slot.listTools())[0].name, 'read')
+  assert.deepEqual(await slot.listTools(), [{ name: 'read', description: 'read', parameters: { type: 'object' } }])
   assert.equal((await slot.executeTool({ name: 'read', args: { file_path: 'x' } })).text, 'ran read')
   assert.equal(created, 1)
 })
@@ -1153,7 +1154,14 @@ test('remote room peer joins, wakes a persistent session and forwards replies', 
   await peer.wake({ roomId: 'room-a', from: { kind: 'user', name: 'user' }, text: 'hello remote' })
   assert.equal(followups.length, 1)
   assert.match(followups[0].content[0].text, /hello remote/)
-  peer.handleSessionEvent({ id: 'remote-session' }, { type: 'assistant/message', data: { content: [{ type: 'reasoning', text: 'x' }, { type: 'text', text: 'persistent reply' }] } })
+  peer.handleSessionEvent({ id: 'remote-session' }, {
+    type: 'assistant/message',
+    data: {
+      turn: 1,
+      step: 1,
+      message: { content: [{ type: 'reasoning', text: 'x' }, { type: 'text', text: 'persistent reply' }] },
+    },
+  })
   await new Promise((resolve) => setTimeout(resolve, 0))
   assert.equal(rpc.length, 1)
   assert.equal(rpc[0].method, 'room.reply')

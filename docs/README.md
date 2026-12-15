@@ -8,6 +8,7 @@
 
 | 我想了解 | 去这里 |
 | --- | --- |
+| **这个插件是什么、现在能做什么、适合谁** | [INTRO.md](./INTRO.md) |
 | **作为 agent 怎么用 Fleet 工具** | [AGENT-GUIDE.md](./AGENT-GUIDE.md) |
 | 项目当前做到哪、还差什么、怎么验 | [STATUS.md](./STATUS.md) |
 | 设备密钥被泄露/要吊销一台设备/轮换链分叉怎么办 | [ADR-0027](./adr/0027-device-revocation-fork-and-chain-paging.md)、[STATUS.md](./STATUS.md) |

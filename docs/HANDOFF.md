@@ -1,8 +1,8 @@
 # 新 Session 交接文档
 
-**交接时间：2026-11-17 15:00（Asia/Shanghai）**  
-**项目：dsh-device-fleet 1.20.8（正式版，npm `latest`）**  
-**一句话：1.20.8 同步文档/仓库元数据并修复 GitHub CI；运行时代码同 1.20.7，A/B 仍在 1.20.7。**
+**交接时间：2026-12-15（Asia/Shanghai）**  
+**项目：dsh-device-fleet 1.20.9（正式版，npm `latest`）**  
+**一句话：1.20.9 修复 DSH 0.3.0-rc.2 兼容性（tools API、session-store 插件记录、`assistant/message`、Client 清单与 DSH 版本声明）；A 已加载 1.20.9，B 需同步升级。**
 
 ---
 
